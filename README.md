@@ -2,7 +2,46 @@
 
 Animações interativas dos 4 mascotes esféricos da NAPSE — **Bia**, **Finn**, **Rafa** e **Otto** — no espírito do projeto [bloub](https://github.com/jeremy-prt/bloub) (MIT): um personagem que muda de estado, pisca, acompanha o mouse e pode ser exportado em vídeo.
 
-O kit deste repositório já vem recortado. Dá para colar o prompt de [`PROMPT.md`](PROMPT.md) em uma IA gratuita, gerar um único `index.html` em HTML, CSS e JavaScript puros (sem marca d’água) e animar com camadas reais.
+O kit deste repositório já vem recortado. O arquivo [`index.html`](index.html) anima os 4 mascotes com as camadas de `assets/camadas/`. O componente [`napse-dots.js`](napse-dots.js) permite colar uma tag em outro site. O guia para IAs está em [`AI-USAGE.md`](AI-USAGE.md) e [`llms.txt`](llms.txt). Também dá para colar o prompt de [`PROMPT.md`](PROMPT.md) em uma IA gratuita e gerar outra versão em HTML, CSS e JavaScript puros.
+
+## Como abrir
+
+- **GitHub Pages:** Settings → Pages → Branch `main` / root → [https://joaovictor-ctrl.github.io/napse.dots/](https://joaovictor-ctrl.github.io/napse.dots/)
+- **Servidor local:** na raiz do repositório, rode `python -m http.server` e abra `http://localhost:8000/`.
+
+Abrir o `index.html` direto por `file://` pode bloquear a leitura de pixels (`getImageData`). Nesse caso a página estima os olhos e sugere GitHub Pages ou o servidor local.
+
+## Como usar em outro site
+
+Uma tag de script registra o Web Component e carrega as camadas pelo jsDelivr:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/napse-dots.js"></script>
+<napse-dot mascote="bia" estado="happy" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+```
+
+API: `document.querySelector("napse-dot").setEstado("talking")`.
+
+Exemplo mínimo: [`demo/embed.html`](demo/embed.html).
+
+No React do sistema:
+
+```tsx
+import { useRef } from "react";
+import { NapseDot, type NapseDotHandle } from "./react/NapseDot";
+
+export function Clinica() {
+  const ref = useRef<NapseDotHandle>(null);
+  return (
+    <>
+      <NapseDot ref={ref} mascote="otto" estado="thinking" modo="acessorios" tamanho={160} seguirMouse />
+      <button type="button" onClick={() => ref.current?.setEstado("talking")}>Falar</button>
+    </>
+  );
+}
+```
+
+Para IAs de site ou vídeo, cole [`AI-USAGE.md`](AI-USAGE.md).
 
 ## Mascotes
 
@@ -97,12 +136,21 @@ assets/
     otto/   corpo-limpo.png  corpo-acessorios.png  pupilas.png  acessorios.png
 PROMPT.md
 README.md
+AI-USAGE.md
+llms.txt
+index.html
+napse-dots.js
+react/NapseDot.tsx
+demo/embed.html
+exports/
 ```
 
 - `assets/refs/` — pranchas originais de estúdio.
 - `assets/refs/camadas/` — as 4 pranchas Gemini em fundo magenta `#FF00FF`.
 - `assets/limpo/` e `assets/acessorios/` — recortes de estúdio `512×512`, fundo transparente, pelos e esclera branca preservados.
 - `assets/camadas/<mascote>/` — camadas chroma-key prontas para animação.
+- `napse-dots.js` — Web Component `<napse-dot>` reutilizável.
+- `exports/` — PNGs parados e WebM transparentes de exemplo (idle e happy).
 
 ## Como gerar a animação
 
