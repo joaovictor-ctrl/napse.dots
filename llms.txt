@@ -1,0 +1,40 @@
+# NAPSE Dots
+
+> Mascotes esféricos da NAPSE (Bia, Finn, Rafa, Otto) para sites, vídeos e o app. Não são médicos e não dão orientação clínica.
+
+Repositório: https://github.com/joaovictor-ctrl/napse.dots
+Guia completo: https://github.com/joaovictor-ctrl/napse.dots/blob/main/AI-USAGE.md
+Demo: https://joaovictor-ctrl.github.io/napse.dots/
+
+## Script (uma tag)
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/napse-dots.js"></script>
+<napse-dot mascote="bia" estado="idle" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+```
+
+Atributos: mascote=bia|finn|rafa|otto; estado=idle|thinking|happy|wink|talking; modo=limpo|acessorios|camadas; tamanho; seguir-mouse; assets-base; fundo.
+
+API: el.setEstado('talking')
+
+## Papéis
+
+- Bia @bia.napse — amarela #EAA51B — recepção e agendamento 24h
+- Finn @finn.napse — verde #84AC3B — financeiro do consultório
+- Rafa @rafa.napse — roxo #7D3CB2 — marketing e presença digital
+- Otto @otto.napse — azul #348BC4 — rotina clínica e prontuário SOAP (apoio de IA; não é médico)
+
+## Regras
+
+- Os mascotes não são médicos, não dão orientação clínica e não falam como médicos.
+- Sem promessa de resultado (CFM 2.336/2023).
+- Não distorcer proporções nem mudar as cores.
+
+## PNGs 512×512
+
+https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/assets/limpo/bia.png
+https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/assets/acessorios/bia.png
+https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/assets/camadas/bia/corpo-limpo.png
+https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/exports/bia-idle.png
+
+Troque bia por finn, rafa ou otto. WebM de exemplo: exports/<mascote>-idle.webm e exports/<mascote>-happy.webm.

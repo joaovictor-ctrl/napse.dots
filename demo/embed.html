@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAPSE Dots — embed</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23EAA51B'/></svg>">
+  <!-- Uma única tag: o script registra <napse-dot> e busca as camadas no CDN. -->
+  <script src="https://cdn.jsdelivr.net/gh/joaovictor-ctrl/napse.dots@main/napse-dots.js"></script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      justify-content: center;
+      background: #F7F8FD;
+      color: #040C30;
+      font-family: system-ui, sans-serif;
+    }
+    figure { margin: 0; text-align: center; }
+    figcaption { margin-top: 8px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <figure>
+    <napse-dot mascote="bia" estado="idle" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+    <figcaption>Bia</figcaption>
+  </figure>
+  <figure>
+    <napse-dot mascote="finn" estado="thinking" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+    <figcaption>Finn</figcaption>
+  </figure>
+  <figure>
+    <napse-dot mascote="rafa" estado="happy" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+    <figcaption>Rafa</figcaption>
+  </figure>
+  <figure>
+    <napse-dot mascote="otto" estado="talking" modo="acessorios" tamanho="160" seguir-mouse></napse-dot>
+    <figcaption>Otto</figcaption>
+  </figure>
+</body>
+</html>

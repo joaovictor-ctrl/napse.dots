@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAPSE Dots</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23EAA51B'/><circle cx='11' cy='15' r='3.2' fill='%23fff'/><circle cx='21' cy='15' r='3.2' fill='%23fff'/><circle cx='11.4' cy='15.4' r='1.6' fill='%23220'/><circle cx='21.4' cy='15.4' r='1.6' fill='%23220'/></svg>">
+  <style>
+    :root {
+      --fundo: #F7F8FD;
+      --texto: #040C30;
+      --texto-suave: #4a5270;
+      --cartao: rgba(255, 255, 255, 0.78);
+      --borda: rgba(4, 12, 48, 0.08);
+      --sombra: 0 18px 50px rgba(4, 12, 48, 0.08);
+      --botao: #ffffff;
+      --bia: #EAA51B;
+      --finn: #84AC3B;
+      --rafa: #7D3CB2;
+      --otto: #348BC4;
+    }
+
+    body.escuro {
+      --fundo: #040C30;
+      --texto: #F7F8FD;
+      --texto-suave: #b7bdd4;
+      --cartao: rgba(10, 18, 56, 0.82);
+      --borda: rgba(247, 248, 253, 0.1);
+      --sombra: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --botao: #0c1644;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 40px;
+    }
+
+    .app {
+      width: min(720px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    header { text-align: center; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      letter-spacing: -0.03em;
+    }
+
+    .subtitulo {
+      margin: 6px 0 0;
+      color: var(--texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .palco {
+      position: relative;
+      width: min(512px, 100%);
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      box-shadow: var(--sombra);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    napse-dot {
+      width: 100%;
+      height: 100%;
+    }
+
+    .aviso, .erro, .carregando {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      line-height: 1.35;
+      z-index: 2;
+    }
+
+    .carregando {
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      background: transparent;
+      color: var(--texto-suave);
+    }
+
+    .erro {
+      top: 50%;
+      transform: translateY(-50%);
+      text-align: center;
+      background: #fff1f1;
+      color: #8a1f1f;
+      border: 1px solid #f0c2c2;
+    }
+
+    .aviso {
+      bottom: 12px;
+      background: rgba(234, 165, 27, 0.16);
+      color: var(--texto);
+      border: 1px solid rgba(234, 165, 27, 0.35);
+    }
+
+    .oculto { display: none !important; }
+
+    .grupo {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rotulo {
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--texto-suave);
+    }
+
+    .linha {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      appearance: none;
+      border: 1px solid var(--borda);
+      background: var(--botao);
+      color: var(--texto);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button:active { transform: translateY(0); }
+    button:focus-visible {
+      outline: 2px solid var(--otto);
+      outline-offset: 2px;
+    }
+
+    button.ativo {
+      box-shadow: 0 0 0 2px currentColor inset;
+      font-weight: 650;
+    }
+
+    .mascote[data-id="bia"] { color: #8A5208; }
+    .mascote[data-id="finn"] { color: #436216; }
+    .mascote[data-id="rafa"] { color: #300E4E; }
+    .mascote[data-id="otto"] { color: #063D6A; }
+
+    body.escuro .mascote[data-id="bia"] { color: #F9CB61; }
+    body.escuro .mascote[data-id="finn"] { color: #A2C56F; }
+    body.escuro .mascote[data-id="rafa"] { color: #A46ACF; }
+    body.escuro .mascote[data-id="otto"] { color: #A9CADD; }
+
+    .mascote.ativo[data-id="bia"] { background: var(--bia); color: #3d2604; box-shadow: none; }
+    .mascote.ativo[data-id="finn"] { background: var(--finn); color: #1c2c08; box-shadow: none; }
+    .mascote.ativo[data-id="rafa"] { background: var(--rafa); color: #fff; box-shadow: none; }
+    .mascote.ativo[data-id="otto"] { background: var(--otto); color: #fff; box-shadow: none; }
+
+    .exportar {
+      background: #040C30;
+      color: #F7F8FD;
+      border-color: transparent;
+    }
+
+    body.escuro .exportar {
+      background: #F7F8FD;
+      color: #040C30;
+    }
+
+    .exportar:disabled {
+      opacity: 0.55;
+      cursor: wait;
+      transform: none;
+    }
+
+    .status-gravacao {
+      min-height: 1.2em;
+      color: #c0392b;
+      font-weight: 650;
+      font-size: 0.92rem;
+    }
+
+    body.escuro .status-gravacao { color: #ff8b8b; }
+
+    label.opcao {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      cursor: pointer;
+    }
+
+    .rodape {
+      color: var(--texto-suave);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>NAPSE Dots</h1>
+      <p class="subtitulo">Bia, Finn, Rafa e Otto — olhar, piscar e estados ao vivo.</p>
+    </header>
+
+    <div class="palco" id="palco">
+      <napse-dot id="mascote" mascote="bia" estado="idle" modo="limpo" tamanho="100%" fundo="#F7F8FD" assets-base="assets/camadas" seguir-mouse></napse-dot>
+      <div class="carregando" id="carregando">Carregando camadas dos mascotes…</div>
+      <div class="erro oculto" id="erro"></div>
+      <div class="aviso oculto" id="aviso"></div>
+    </div>
+
+    <div class="grupo">
+      <div class="rotulo">Mascote</div>
+      <div class="linha" id="seletor-mascote">
+        <button class="mascote ativo" data-id="bia" type="button">Bia</button>
+        <button class="mascote" data-id="finn" type="button">Finn</button>
+        <button class="mascote" data-id="rafa" type="button">Rafa</button>
+        <button class="mascote" data-id="otto" type="button">Otto</button>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <div class="rotulo">Composição</div>
+      <div class="linha" id="seletor-modo">
+        <button class="modo ativo" data-modo="limpo" type="button">Limpo</button>
+        <button class="modo" data-modo="acessorios" type="button">Acessórios</button>
+        <button class="modo" data-modo="camadas" type="button">Camadas</button>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <div class="rotulo">Estado</div>
+      <div class="linha" id="seletor-estado">
+        <button class="estado ativo" data-estado="idle" type="button">idle</button>
+        <button class="estado" data-estado="thinking" type="button">thinking</button>
+        <button class="estado" data-estado="happy" type="button">happy</button>
+        <button class="estado" data-estado="wink" type="button">wink</button>
+        <button class="estado" data-estado="talking" type="button">talking</button>
+      </div>
+    </div>
+
+    <div class="grupo">
+      <div class="rotulo">Fundo e exportação</div>
+      <div class="linha">
+        <button id="btn-fundo" type="button">Fundo navy</button>
+        <button class="exportar" id="btn-exportar" type="button">Exportar WebM (4s)</button>
+        <button class="exportar" id="btn-exportar-alpha" type="button">WebM transparente (4s)</button>
+        <button class="exportar" id="btn-pngs" type="button">PNGs transparentes (.zip)</button>
+      </div>
+      <label class="opcao">
+        <input type="checkbox" id="chk-alpha">
+        Fundo transparente na exportação WebM (VP9 com alpha, se o navegador suportar)
+      </label>
+      <div class="status-gravacao" id="status-gravacao" aria-live="polite"></div>
+    </div>
+
+    <p class="rodape">As pupilas seguem o mouse ou o toque. Abra pela raiz do repositório. Para embutir em outro site, use <code>napse-dots.js</code>.</p>
+  </div>
+
+  <script src="napse-dots.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var el = document.getElementById("mascote");
+    var elCarregando = document.getElementById("carregando");
+    var elErro = document.getElementById("erro");
+    var elAviso = document.getElementById("aviso");
+    var elStatus = document.getElementById("status-gravacao");
+    var btnExportar = document.getElementById("btn-exportar");
+    var btnExportarAlpha = document.getElementById("btn-exportar-alpha");
+    var btnPngs = document.getElementById("btn-pngs");
+    var chkAlpha = document.getElementById("chk-alpha");
+
+    var mascote = "bia";
+    var modo = "limpo";
+    var estado = "idle";
+    var fundoEscuro = false;
+    var gravando = false;
+
+    function fundoAtual() {
+      return fundoEscuro ? "#040C30" : "#F7F8FD";
+    }
+
+    function mostrarErro(msg) {
+      elCarregando.classList.add("oculto");
+      elErro.textContent = msg;
+      elErro.classList.remove("oculto");
+    }
+
+    function mostrarAviso(msg) {
+      elAviso.textContent = msg;
+      elAviso.classList.remove("oculto");
+    }
+
+    function marcarAtivo(seletor, attr, valor) {
+      document.querySelectorAll(seletor).forEach(function (btn) {
+        btn.classList.toggle("ativo", btn.getAttribute(attr) === valor);
+      });
+    }
+
+    function escolherMascote(id) {
+      mascote = id;
+      el.setMascote(id);
+      marcarAtivo(".mascote", "data-id", id);
+    }
+
+    function escolherModo(novo) {
+      modo = novo;
+      el.setModo(novo);
+      marcarAtivo(".modo", "data-modo", novo);
+    }
+
+    function escolherEstado(novo) {
+      estado = novo;
+      el.setEstado(novo);
+      marcarAtivo(".estado", "data-estado", novo);
+    }
+
+    function aplicarFundo() {
+      document.body.classList.toggle("escuro", fundoEscuro);
+      document.body.style.background = fundoAtual();
+      el.setAttribute("fundo", fundoAtual());
+      document.getElementById("btn-fundo").textContent = fundoEscuro ? "Fundo claro" : "Fundo navy";
+    }
+
+    function baixarBlob(blob, nome) {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = nome;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    }
+
+    function travarExportacao(travar) {
+      gravando = travar;
+      btnExportar.disabled = travar;
+      btnExportarAlpha.disabled = travar;
+      btnPngs.disabled = travar;
+    }
+
+    function exportarWebM(transparente) {
+      if (!el.pronto || gravando) return;
+      var querAlpha = !!transparente || chkAlpha.checked;
+      if (querAlpha && !(window.NapseDots && NapseDots.vp9Disponivel())) {
+        mostrarAviso("Este navegador não indica suporte a VP9. A exportação usará o fundo atual.");
+        querAlpha = false;
+      }
+      travarExportacao(true);
+      elStatus.textContent = "gravando…";
+      el.gravarWebM({
+        duracao: 4000,
+        transparente: querAlpha,
+        fundo: fundoAtual()
+      }).then(function (res) {
+        var sufixo = res.transparente ? "-transparente" : "";
+        baixarBlob(res.blob, "napse-dots-" + mascote + "-" + estado + sufixo + ".webm");
+        elStatus.textContent = "";
+      }).catch(function (err) {
+        elStatus.textContent = err && err.message ? err.message : "Erro ao gravar o vídeo.";
+      }).then(function () {
+        travarExportacao(false);
+      });
+    }
+
+    function exportarPngs() {
+      if (!el.pronto || gravando) return;
+      travarExportacao(true);
+      elStatus.textContent = "gravando…";
+      el.gravarSequenciaPng({ duracao: 4000, fps: 12, transparente: true }).then(function (blob) {
+        if (!blob || !blob.size) throw new Error("A sequência de PNGs saiu vazia.");
+        baixarBlob(blob, "napse-dots-" + mascote + "-" + estado + "-pngs.zip");
+        elStatus.textContent = "";
+      }).catch(function (err) {
+        elStatus.textContent = err && err.message ? err.message : "Erro ao exportar os PNGs.";
+      }).then(function () {
+        travarExportacao(false);
+      });
+    }
+
+    function ligarUI() {
+      document.getElementById("seletor-mascote").addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-id]");
+        if (btn) escolherMascote(btn.getAttribute("data-id"));
+      });
+      document.getElementById("seletor-modo").addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-modo]");
+        if (btn) escolherModo(btn.getAttribute("data-modo"));
+      });
+      document.getElementById("seletor-estado").addEventListener("click", function (ev) {
+        var btn = ev.target.closest("button[data-estado]");
+        if (btn) escolherEstado(btn.getAttribute("data-estado"));
+      });
+      document.getElementById("btn-fundo").addEventListener("click", function () {
+        fundoEscuro = !fundoEscuro;
+        aplicarFundo();
+      });
+      btnExportar.addEventListener("click", function () { exportarWebM(false); });
+      btnExportarAlpha.addEventListener("click", function () { exportarWebM(true); });
+      btnPngs.addEventListener("click", exportarPngs);
+    }
+
+    /* Exposto para testes locais da detecção e dos estados. */
+    window.napseDots = {
+      detectarOlhos: function (id) { return el.detectarOlhos(id); },
+      get estado() { return estado; },
+      get mascote() { return mascote; },
+      get modo() { return modo; },
+      get pronto() { return !!el.pronto; },
+      get fallback() { return !!el.fallback; },
+      el: el
+    };
+
+    ligarUI();
+    aplicarFundo();
+
+    if (location.protocol === "file:") {
+      mostrarAviso("Você abriu o arquivo via file://. Se a leitura de pixels falhar, os olhos serão estimados. Prefira GitHub Pages ou python -m http.server.");
+    }
+
+    if (!(window.NapseDots && NapseDots.vp9Disponivel())) {
+      chkAlpha.disabled = true;
+      btnExportarAlpha.disabled = true;
+      chkAlpha.parentElement.title = "VP9 indisponível: a exportação usará o fundo atual.";
+    }
+
+    el.addEventListener("napse-pronto", function () {
+      elCarregando.classList.add("oculto");
+      if (el.fallback) {
+        mostrarAviso("Não foi possível ler os pixels das imagens (comum ao abrir por file://). Os olhos foram estimados pela caixa do mascote. Para a detecção precisa, use GitHub Pages ou python -m http.server.");
+      }
+    });
+    el.addEventListener("napse-erro", function (ev) {
+      var err = ev.detail;
+      mostrarErro("Não foi possível carregar as imagens dos mascotes. " + (err && err.message ? err.message : "Verifique se o index.html está na raiz do repositório, ao lado da pasta assets."));
+    });
+
+    if (el.quandoPronto) {
+      el.quandoPronto().catch(function () { /* o evento napse-erro já mostra a mensagem */ });
+    }
+  })();
+  </script>
+</body>
+</html>
